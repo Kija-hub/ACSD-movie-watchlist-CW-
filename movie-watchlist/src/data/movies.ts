@@ -1,13 +1,12 @@
+
 export interface Movie {
     id: number;
     title: string;
     year: number;
     rating: number;
     genre: string;
-    poster: string; 
+    poster: string;
 }
-
-
 
 export const movies: Movie[] = [
     {
@@ -25,30 +24,30 @@ export const movies: Movie[] = [
         rating: 8.0,
         genre: "Science Fiction, Drama",
         poster: "https://example.com/poster2.jpg"
-    }
+    },
     {
         id: 3,
         title: "The Fall Guy",
         year: 2024,
         rating: 6.8,
         genre: "Action",
-        poster: "https://example.com/poster1.jpg"
+        poster: "https://example.com/poster3.jpg"
     },
     {
         id: 4,
         title: "Barbie",
         year: 2023,
         rating: 6.7,
-        genre: "Comdey, Adventure",
-        poster: "https://example.com/poster2.jpg"
-    }
+        genre: "Comedy, Adventure",
+        poster: "https://example.com/poster4.jpg"
+    },
     {
         id: 5,
-        title: "The Grey Man",
+        title: "The Gray Man",
         year: 2022,
         rating: 6.5,
         genre: "Action, Thriller",
-        poster: "https://example.com/poster1.jpg"
+        poster: "https://example.com/poster5.jpg"
     },
     {
         id: 6,
@@ -56,6 +55,6 @@ export const movies: Movie[] = [
         year: 2016,
         rating: 7.4,
         genre: "Crime, Drama",
-        poster: "https://example.com/poster2.jpg"
+        poster: "https://example.com/poster6.jpg"
     }
 ];
