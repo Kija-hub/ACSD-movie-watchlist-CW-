@@ -75,7 +75,10 @@ button {
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 25px;
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/main
 .movie-card {
   background: #191e2b;
   border-radius: 12px;
@@ -110,6 +113,7 @@ button {
   color: #c4c8d2;
   margin: 7px 0;
 }
+<<<<<<< HEAD
 
 /* Search bar */
 
@@ -143,6 +147,8 @@ button {
 
 /* Mobile layout */
 
+=======
+>>>>>>> origin/main
 @media (max-width: 600px) {
   .navbar {
     flex-direction: column;
@@ -174,4 +180,8 @@ button {
   .movie-poster {
     height: 220px;
   }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> origin/main
