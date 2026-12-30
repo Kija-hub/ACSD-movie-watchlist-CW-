@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import './App.css';
 import MovieCard from './components/MovieCard';
@@ -5,10 +6,35 @@ import { movies } from './data/movies';
 
 function App() {
     const [searchTerm, setSearchTerm] = useState('');
+    const [selectedGenre, setSelectedGenre] = useState('');
+    const [selectedYear, setSelectedYear] = useState('');
 
-    const filteredMovies = movies.filter((movie) =>
-        movie.title.toLowerCase().includes(searchTerm.toLowerCase())
+    const genres = Array.from(
+        new Set(
+            movies.flatMap((movie) =>
+                movie.genre.split(',').map((genre) => genre.trim())
+            )
+        )
     );
+
+    const years = Array.from(
+        new Set(movies.map((movie) => movie.year))
+    ).sort((a, b) => b - a);
+
+    const filteredMovies = movies.filter((movie) => {
+        const matchesSearch = movie.title
+            .toLowerCase()
+            .includes(searchTerm.toLowerCase());
+
+        const matchesGenre = selectedGenre === '' ||
+            movie.genre.split(',').map((genre) => genre.trim())
+                .includes(selectedGenre);
+
+        const matchesYear = selectedYear === '' ||
+            movie.year.toString() === selectedYear;
+
+        return matchesSearch && matchesGenre && matchesYear;
+    });
 
     return (
         <div className="app">
@@ -32,15 +58,47 @@ function App() {
                 <section className="movies" id="watchlist">
                     <h2>Popular Movies</h2>
 
-                    <input
-                        type="text"
-                        placeholder="Search movies..."
-                        value={searchTerm}
-                        onChange={(event) =>
-                            setSearchTerm(event.target.value)
-                        }
-                        className="search-input"
-                    />
+                    <div className="filter-container">
+                        <input
+                            type="text"
+                            placeholder="Search movies..."
+                            value={searchTerm}
+                            onChange={(event) =>
+                                setSearchTerm(event.target.value)
+                            }
+                            className="search-input"
+                        />
+
+                        <select
+                            value={selectedGenre}
+                            onChange={(event) =>
+                                setSelectedGenre(event.target.value)
+                            }
+                            className="filter-select"
+                        >
+                            <option value="">All Genres</option>
+                            {genres.map((genre) => (
+                                <option key={genre} value={genre}>
+                                    {genre}
+                                </option>
+                            ))}
+                        </select>
+
+                        <select
+                            value={selectedYear}
+                            onChange={(event) =>
+                                setSelectedYear(event.target.value)
+                            }
+                            className="filter-select"
+                        >
+                            <option value="">All Years</option>
+                            {years.map((year) => (
+                                <option key={year} value={year.toString()}>
+                                    {year}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
 
                     <div className="movie-grid">
                         {filteredMovies.length > 0 ? (
@@ -52,7 +110,7 @@ function App() {
                             ))
                         ) : (
                             <p className="no-results">
-                                No movies found. Try another title!
+                                No movies found. Try different filters!
                             </p>
                         )}
                     </div>
