@@ -1,10 +1,12 @@
+
 import type { Movie } from '../data/movies';
 
 interface MovieCardProps {
     movie: Movie;
+    onAddToWatchlist: (movie: Movie) => void;
 }
 
-function MovieCard({ movie }: MovieCardProps) {
+function MovieCard({ movie, onAddToWatchlist }: MovieCardProps) {
     return (
         <div className="movie-card">
             <img
@@ -16,8 +18,12 @@ function MovieCard({ movie }: MovieCardProps) {
             <div className="movie-info">
                 <h3>{movie.title}</h3>
                 <p>{movie.year}</p>
-                <p>IMDB Rating: {movie.rating}/10</p>
+                <p>⭐ {movie.rating}/10</p>
                 <p>{movie.genre}</p>
+
+                <button onClick={() => onAddToWatchlist(movie)}>
+                    Add to Watchlist
+                </button>
             </div>
         </div>
     );

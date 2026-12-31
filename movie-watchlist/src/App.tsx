@@ -3,11 +3,13 @@ import { useState } from 'react';
 import './App.css';
 import MovieCard from './components/MovieCard';
 import { movies } from './data/movies';
+import type { Movie } from './data/movies';
 
 function App() {
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedGenre, setSelectedGenre] = useState('');
     const [selectedYear, setSelectedYear] = useState('');
+    const [watchlist, setWatchlist] = useState<Movie[]>([]);
 
     const genres = Array.from(
         new Set(
@@ -20,6 +22,24 @@ function App() {
     const years = Array.from(
         new Set(movies.map((movie) => movie.year))
     ).sort((a, b) => b - a);
+
+    function addToWatchlist(movie: Movie) {
+        const alreadyAdded = watchlist.some(
+            (item) => item.id === movie.id
+        );
+
+        if (alreadyAdded) {
+            alert(`${movie.title} is already in your watchlist!`);
+            return;
+        }
+
+        setWatchlist((previousWatchlist) => [
+            ...previousWatchlist,
+            movie
+        ]);
+
+        alert(`${movie.title} added to your watchlist!`);
+    }
 
     const filteredMovies = movies.filter((movie) => {
         const matchesSearch = movie.title
@@ -42,7 +62,7 @@ function App() {
                 <h1>MovieWatchlist</h1>
                 <nav>
                     <a href="#home">Home</a>
-                    <a href="#watchlist">My Watchlist</a>
+                    <a href="#watchlist">My Watchlist ({watchlist.length})</a>
                 </nav>
             </header>
 
@@ -55,7 +75,7 @@ function App() {
                     </p>
                 </section>
 
-                <section className="movies" id="watchlist">
+                <section className="movies">
                     <h2>Popular Movies</h2>
 
                     <div className="filter-container">
@@ -106,11 +126,32 @@ function App() {
                                 <MovieCard
                                     key={movie.id}
                                     movie={movie}
+                                    onAddToWatchlist={addToWatchlist}
                                 />
                             ))
                         ) : (
                             <p className="no-results">
                                 No movies found. Try different filters!
+                            </p>
+                        )}
+                    </div>
+                </section>
+
+                <section className="movies" id="watchlist">
+                    <h2>My Watchlist ({watchlist.length})</h2>
+
+                    <div className="movie-grid">
+                        {watchlist.length > 0 ? (
+                            watchlist.map((movie) => (
+                                <MovieCard
+                                    key={movie.id}
+                                    movie={movie}
+                                    onAddToWatchlist={addToWatchlist}
+                                />
+                            ))
+                        ) : (
+                            <p className="no-results">
+                                Your watchlist is empty. Add some movies!
                             </p>
                         )}
                     </div>
