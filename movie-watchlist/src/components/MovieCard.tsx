@@ -4,9 +4,14 @@ import type { Movie } from '../data/movies';
 interface MovieCardProps {
     movie: Movie;
     onAddToWatchlist: (movie: Movie) => void;
+    onRemoveFromWatchlist?: (movie: Movie) => void;
 }
 
-function MovieCard({ movie, onAddToWatchlist }: MovieCardProps) {
+function MovieCard({
+    movie,
+    onAddToWatchlist,
+    onRemoveFromWatchlist
+}: MovieCardProps) {
     return (
         <div className="movie-card">
             <img
@@ -21,9 +26,19 @@ function MovieCard({ movie, onAddToWatchlist }: MovieCardProps) {
                 <p>⭐ {movie.rating}/10</p>
                 <p>{movie.genre}</p>
 
-                <button onClick={() => onAddToWatchlist(movie)}>
-                    Add to Watchlist
-                </button>
+                {onRemoveFromWatchlist ? (
+                    <button
+                        onClick={() => onRemoveFromWatchlist(movie)}
+                    >
+                        Remove from Watchlist
+                    </button>
+                ) : (
+                    <button
+                        onClick={() => onAddToWatchlist(movie)}
+                    >
+                        Add to Watchlist
+                    </button>
+                )}
             </div>
         </div>
     );

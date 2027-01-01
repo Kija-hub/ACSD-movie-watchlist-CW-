@@ -41,6 +41,16 @@ function App() {
         alert(`${movie.title} added to your watchlist!`);
     }
 
+    function removeFromWatchlist(movie: Movie) {
+    setWatchlist((previousWatchlist) =>
+        previousWatchlist.filter(
+            (item) => item.id !== movie.id
+        )
+    );
+
+    alert(`${movie.title} removed from your watchlist!`);
+}
+
     const filteredMovies = movies.filter((movie) => {
         const matchesSearch = movie.title
             .toLowerCase()
@@ -147,6 +157,7 @@ function App() {
                                     key={movie.id}
                                     movie={movie}
                                     onAddToWatchlist={addToWatchlist}
+                                    onRemoveFromWatchlist={removeFromWatchlist}
                                 />
                             ))
                         ) : (
